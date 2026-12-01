@@ -365,13 +365,20 @@ html #loginPage .raised.cancel {
 
 /* 8. Admin dashboard (MUI). Abyss gates all MUI rules on html[data-theme="dark"],
    which only exists in Jellyfin 12, so on 10.10 none of them apply. */
+/* Same floating glass drawer as the main app menu (width capped by MUI's 240px content offset) */
 .dashboardDocument .MuiDrawer-paper {
-    border: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 0 28px 28px 0;
-    background: rgba(26, 26, 28, 0.78);
-    -webkit-backdrop-filter: blur(30px) saturate(160%);
-    backdrop-filter: blur(30px) saturate(160%);
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: 216px;
+    height: auto;
+    padding: 16px 0;
+    border: 1px solid rgba(245, 245, 247, 0.2);
+    border-radius: 32px;
+    background: rgba(42, 42, 42, 0.69);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
     scrollbar-width: none;
 }
 
@@ -379,20 +386,46 @@ html #loginPage .raised.cancel {
     display: none;
 }
 
+.dashboardDocument .MuiDrawer-paper .MuiTypography-root {
+    white-space: nowrap;
+}
+
 .dashboardDocument .MuiListItemButton-root {
-    margin: 2px 12px;
+    margin: 2px 8px;
+    padding: 0.4em 0.7em;
     border-radius: 12px;
-    transition: background-color 0.25s var(--atv-ease);
+    transition: background-color 0.3s var(--atv-ease), color 0.3s var(--atv-ease);
 }
 
-.dashboardDocument .MuiListItemButton-root:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+.dashboardDocument .MuiListItemIcon-root {
+    min-width: auto;
+    margin-right: 0.7em;
+    padding: 8px;
+    border-radius: 50px;
+    background: rgba(204, 204, 207, 0.41);
 }
 
+.dashboardDocument .MuiListItemText-primary {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.dashboardDocument .MuiListItemButton-root:hover,
 .dashboardDocument .MuiListItemButton-root.Mui-selected,
 .dashboardDocument .MuiListItemButton-root.Mui-selected:hover {
-    background-color: rgba(255, 255, 255, 0.16);
-    color: #fff;
+    background-color: #f5f5f7;
+    color: #121212;
+}
+
+.dashboardDocument .MuiListItemButton-root:hover .MuiListItemText-primary,
+.dashboardDocument .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
+    font-weight: 700;
+    color: #121212;
+}
+
+.dashboardDocument .MuiListItemButton-root:hover .MuiSvgIcon-root,
+.dashboardDocument .MuiListItemButton-root.Mui-selected .MuiSvgIcon-root {
+    color: #121212;
 }
 
 .dashboardDocument .MuiListSubheader-root {
