@@ -93,6 +93,12 @@
 				}
 			}
 
+			function isChinese() {
+				let lang = '';
+				try { lang = window.top.document.documentElement.lang; } catch { /* cross-origin parent */ }
+				return /^zh/i.test(lang || navigator.language);
+			}
+
 			const tvMode = isTvLayout();
 			if (tvMode) document.body.classList.add('tv-mode');
 
@@ -612,7 +618,8 @@
 
 				try {
 					const isResume = item._source === 'resume';
-					const playLabel = isResume ? (isEpisode ? `Continue ${episodePrefix}` : 'Resume') : (isEpisode ? `Play ${episodePrefix}`.trim() : 'Play');
+					const [resumeText, continueText, playText] = isChinese() ? ['继续播放', '继续播放', '播放'] : ['Resume', 'Continue', 'Play'];
+					const playLabel = isEpisode ? `${isResume ? continueText : playText} ${episodePrefix}`.trim() : (isResume ? resumeText : playText);
 					const playButton = document.createElement('button');
 					playButton.type = 'button';
 					playButton.className = 'btn btn-play';
