@@ -213,35 +213,6 @@ body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
     animation: none !important;
 }
 
-/* 5. Library grid: fewer, larger posters that fill the row */
-.layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
-.layout-desktop .itemsContainer.vertical-wrap > .card.squareCard {
-    width: calc(100% / 7) !important;
-}
-
-@media (max-width: 1500px) {
-    .layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
-    .layout-desktop .itemsContainer.vertical-wrap > .card.squareCard { width: calc(100% / 6) !important; }
-}
-
-@media (max-width: 1150px) {
-    .layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
-    .layout-desktop .itemsContainer.vertical-wrap > .card.squareCard { width: calc(100% / 5) !important; }
-}
-
-@media (min-width: 2300px) {
-    .layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
-    .layout-desktop .itemsContainer.vertical-wrap > .card.squareCard { width: calc(100% / 9) !important; }
-}
-
-.libraryPage .itemsContainer.vertical-wrap {
-    padding: 0 3vw 0 2vw;
-}
-
-.layout-desktop .itemsContainer.vertical-wrap > .card > .cardBox {
-    margin: 0 0.9em 1.4em !important;
-}
-
 /* 6. Video player: no boxed panel, bottom scrim + thin capsule scrubber */
 html .videoOsdBottom {
     margin: 0 !important;
@@ -395,39 +366,33 @@ html #loginPage .raised.cancel {
 /* 8. Admin dashboard (MUI). Abyss gates all MUI rules on html[data-theme="dark"],
    which only exists in Jellyfin 12, so on 10.10 none of them apply. */
 .dashboardDocument .MuiDrawer-paper {
-    top: 12px;
-    bottom: 12px;
-    left: 12px;
-    width: 220px;
-    height: auto;
-    padding: 12px 0;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 28px;
-    background: rgba(38, 38, 42, 0.6);
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0 28px 28px 0;
+    background: rgba(26, 26, 28, 0.78);
     -webkit-backdrop-filter: blur(30px) saturate(160%);
     backdrop-filter: blur(30px) saturate(160%);
+    scrollbar-width: none;
+}
+
+.dashboardDocument .MuiDrawer-paper::-webkit-scrollbar {
+    display: none;
 }
 
 .dashboardDocument .MuiListItemButton-root {
-    margin: 2px 10px;
-    border-radius: 14px;
-    transition: background-color 0.25s var(--atv-ease), color 0.25s var(--atv-ease), transform 0.25s var(--atv-ease);
+    margin: 2px 12px;
+    border-radius: 12px;
+    transition: background-color 0.25s var(--atv-ease);
 }
 
 .dashboardDocument .MuiListItemButton-root:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 .dashboardDocument .MuiListItemButton-root.Mui-selected,
 .dashboardDocument .MuiListItemButton-root.Mui-selected:hover {
-    background-color: #f5f5f7;
-    color: #111;
-    transform: scale(1.02);
-}
-
-.dashboardDocument .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root,
-.dashboardDocument .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
-    color: #111;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
 }
 
 .dashboardDocument .MuiListSubheader-root {
