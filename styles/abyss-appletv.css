@@ -192,3 +192,268 @@ body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
         transform: none !important;
     }
 }
+
+/* ===== Round 3 ===== */
+
+/* 4. Page transition: a short fade/settle when a view is shown (10.10 has none).
+   Backwards fill only, so no lingering transform breaks fixed-position children. */
+@keyframes atv-view-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+.mainAnimatedPage:not(.hide) {
+    animation: atv-view-in 0.42s var(--atv-ease) backwards;
+}
+
+/* The per-section stagger fights the page fade and looks choppy */
+.verticalSection,
+.verticalSection:nth-child(n),
+.settingsContainer .MuiStack-root .MuiStack-root {
+    animation: none !important;
+}
+
+/* 5. Library grid: fewer, larger posters that fill the row */
+.layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
+.layout-desktop .itemsContainer.vertical-wrap > .card.squareCard {
+    width: calc(100% / 7) !important;
+}
+
+@media (max-width: 1500px) {
+    .layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
+    .layout-desktop .itemsContainer.vertical-wrap > .card.squareCard { width: calc(100% / 6) !important; }
+}
+
+@media (max-width: 1150px) {
+    .layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
+    .layout-desktop .itemsContainer.vertical-wrap > .card.squareCard { width: calc(100% / 5) !important; }
+}
+
+@media (min-width: 2300px) {
+    .layout-desktop .itemsContainer.vertical-wrap > .card.portraitCard,
+    .layout-desktop .itemsContainer.vertical-wrap > .card.squareCard { width: calc(100% / 9) !important; }
+}
+
+.libraryPage .itemsContainer.vertical-wrap {
+    padding: 0 3vw 0 2vw;
+}
+
+.layout-desktop .itemsContainer.vertical-wrap > .card > .cardBox {
+    margin: 0 0.9em 1.4em !important;
+}
+
+/* 6. Video player: no boxed panel, bottom scrim + thin capsule scrubber */
+html .videoOsdBottom {
+    margin: 0 !important;
+    padding: 6em 4vw 3vh !important;
+    border-radius: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.5) 55%, transparent) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+html .videoOsdBottom .osdControls {
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.videoOsdBottom .osdTitle {
+    margin: 0 0 0.3em;
+    font-size: 1.7em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.videoOsdBottom .osdMediaInfo,
+.videoOsdBottom .osdSecondaryMediaInfo {
+    opacity: 0.7;
+}
+
+.videoOsdBottom .mdl-slider-container {
+    height: 1.6em;
+}
+
+.videoOsdBottom .mdl-slider-background-flex,
+.videoOsdBottom .mdl-slider-background-flex-inner,
+.videoOsdBottom .mdl-slider-background-lower,
+.videoOsdBottom .mdl-slider-background-upper {
+    border-radius: 999px;
+}
+
+.videoOsdBottom .mdl-slider-background-flex {
+    height: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: height 0.25s var(--atv-ease);
+}
+
+.videoOsdBottom .mdl-slider-container:hover .mdl-slider-background-flex,
+.videoOsdBottom .mdl-slider-container:focus-within .mdl-slider-background-flex {
+    height: 10px;
+}
+
+.videoOsdBottom .mdl-slider::-webkit-slider-thumb {
+    transform: scale(0);
+    transition: transform 0.2s var(--atv-ease);
+}
+
+.videoOsdBottom .mdl-slider-container:hover .mdl-slider::-webkit-slider-thumb,
+.videoOsdBottom .mdl-slider:focus::-webkit-slider-thumb {
+    transform: scale(1);
+}
+
+.videoOsdBottom .sliderMarker {
+    display: none;
+}
+
+.osdControls .buttons .btnPause .material-icons {
+    font-size: 2.8rem;
+}
+
+.osdControls .buttons .paper-icon-button-light {
+    border-radius: 999px;
+}
+
+html .skinHeader.osdHeader {
+    height: 7em;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent) !important;
+}
+
+/* 7. Login: no card, large type, glass fields, white pill button */
+#loginPage {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #2b303b 0%, #121214 65%) !important;
+}
+
+html #loginPage .manualLoginForm {
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+#loginPage .manualLoginForm .sectionTitle,
+#loginPage .visualLoginForm h1 {
+    display: block !important;
+    font-size: 2.4em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8em;
+    text-align: center;
+}
+
+#loginPage .manualLoginForm .inputLabel {
+    opacity: 0.6;
+    font-size: 0.85em;
+    padding-left: 0.4em;
+}
+
+#loginPage .emby-input {
+    height: 3.4rem;
+    padding: 0 1.1em;
+    font-size: 1.05em;
+    border: 1px solid transparent !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.09);
+    transition: background 0.25s var(--atv-ease), border-color 0.25s var(--atv-ease);
+}
+
+#loginPage .emby-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+html #loginPage .button-submit {
+    height: 3.4rem;
+    border: 0 !important;
+    border-radius: 999px;
+    box-shadow: none;
+    background: #f5f5f7 !important;
+    color: #111 !important;
+    font-weight: 600;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+html #loginPage .button-submit:hover {
+    transform: scale(1.03);
+}
+
+html #loginPage .raised.cancel {
+    border: 0 !important;
+    background: transparent !important;
+    opacity: 0.7;
+}
+
+/* 8. Admin dashboard (MUI). Abyss gates all MUI rules on html[data-theme="dark"],
+   which only exists in Jellyfin 12, so on 10.10 none of them apply. */
+.dashboardDocument .MuiDrawer-paper {
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: 220px;
+    height: auto;
+    padding: 12px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    background: rgba(38, 38, 42, 0.6);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    backdrop-filter: blur(30px) saturate(160%);
+}
+
+.dashboardDocument .MuiListItemButton-root {
+    margin: 2px 10px;
+    border-radius: 14px;
+    transition: background-color 0.25s var(--atv-ease), color 0.25s var(--atv-ease), transform 0.25s var(--atv-ease);
+}
+
+.dashboardDocument .MuiListItemButton-root:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dashboardDocument .MuiListItemButton-root.Mui-selected,
+.dashboardDocument .MuiListItemButton-root.Mui-selected:hover {
+    background-color: #f5f5f7;
+    color: #111;
+    transform: scale(1.02);
+}
+
+.dashboardDocument .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root,
+.dashboardDocument .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
+    color: #111;
+}
+
+.dashboardDocument .MuiListSubheader-root {
+    background: transparent;
+    font-size: 0.78em;
+    letter-spacing: 0.04em;
+    opacity: 0.55;
+}
+
+.dashboardDocument .paperList,
+.dashboardDocument .detailTable,
+.dashboardDocument .MuiPaper-root:not(.MuiDrawer-paper):not(.MuiAppBar-root) {
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+}
+
+.dashboardDocument .raised,
+.dashboardDocument .button-flat,
+.dashboardDocument .MuiButton-root {
+    border-radius: 999px !important;
+}
+
+.dashboardDocument .sectionTitle,
+.dashboardDocument .sectionTitleContainer h2 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
