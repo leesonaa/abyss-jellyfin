@@ -2123,7 +2123,7 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
     color: rgba(255, 255, 255, 0.9);
 }
 
-#itemDetailPage:has(.btnReplay.hide) #itemDetailPage .btnPlayTrailer:hover {
+#itemDetailPage:has(.btnReplay.hide) .btnPlayTrailer:hover {
     background: rgba(255, 255, 255, 1);
     color: rgba(0, 0, 0, 0.9) !important;
     transform: scale(1.05);
