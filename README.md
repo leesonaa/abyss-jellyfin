@@ -43,13 +43,7 @@ A clean and minimal theme for Jellyfin with frosted glass surfaces, refined typo
 
 1. Jellyfin 后台 → 插件 → 目录 → 齿轮 → 添加仓库，地址 `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json`，然后安装 **JavaScript Injector** 并重启服务器。
 2. 后台 → 插件 → JavaScript Injector → 添加脚本，把仓库里 [`abyss-appletv.js`](abyss-appletv.js) 的内容粘进去，启用并保存。
-3. 后台 → 常规 → 自定义 CSS 代码，只填一行：
-
-```css
-@import url('https://cdn.jsdelivr.net/gh/leesonaa/abyss-jellyfin@main/appletv.css');
-```
-
-保存后强制刷新浏览器。首页 Hero 和 dock 的文件由浏览器直接从 CDN 取，服务器上不装任何东西。
+保存后强制刷新浏览器。**不需要再填自定义 CSS**：脚本会把样式和首页 Hero、dock 一并注入。文件先从 `gh-proxy.com` 取，失败再换 jsDelivr，都不通时用浏览器里上次缓存的副本。镜像列表在脚本开头，可自行修改或在前面加自己的地址。
 
 > [!NOTE]
 > 该插件的页面写明支持 Jellyfin 10.11 和 12，没有提到 10.10。10.10 上能不能装请自己试，装不上就用方式 B。
@@ -62,7 +56,7 @@ A clean and minimal theme for Jellyfin with frosted glass surfaces, refined typo
 bash <(curl -fsSL https://raw.githubusercontent.com/leesonaa/abyss-jellyfin/main/scripts/docker/install.sh) jellyfin
 ```
 
-官方镜像和 linuxserver 镜像都能用，可重复执行。重建、升级容器后文件会被还原，需要再跑一次；linuxserver 镜像可以把 `scripts/docker/abyss-spotlight.sh` 放进 `custom-cont-init.d` 自动恢复。然后同样填上面那一行自定义 CSS。
+官方镜像和 linuxserver 镜像都能用，可重复执行。重建、升级容器后文件会被还原，需要再跑一次；linuxserver 镜像可以把 `scripts/docker/abyss-spotlight.sh` 放进 `custom-cont-init.d` 自动恢复。然后在自定义 CSS 里填 `@import url('https://cdn.jsdelivr.net/gh/leesonaa/abyss-jellyfin@main/appletv.css');`。
 
 > [!WARNING]
 > 自定义 CSS 不要写 `@latest`，它指向最新的发行版标签而不是分支，会取到不含本风格的旧文件。jsDelivr 会缓存分支，更新后可能要等一会儿；需要立刻生效或固定版本时，把 `@main` 换成提交号（`abyss-appletv.js` 里的路径也一起改）。
