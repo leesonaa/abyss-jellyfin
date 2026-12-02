@@ -587,7 +587,7 @@ html body.dashboardDocument .backgroundContainer {
 }
 
 /* Top bar: no solid band. Only the icons, the title and the tab pill float over the page
-   (detail backdrops and the home hero run underneath). A soft top fade keeps icons readable. */
+   (detail backdrops and the home hero run underneath). Fully transparent, no scrim. */
 html body .skinHeader,
 html body .skinHeader.skinHeader-withBackground,
 html body .skinHeader.semiTransparent,
@@ -601,15 +601,7 @@ html body .skinHeader.skinHeader-blurred {
 }
 html body .skinHeader-withBackground:before,
 html body .skinHeader:before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 7.5em;
-    pointer-events: none;
-    z-index: -1;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.22) 55%, transparent);
+    display: none !important;
 }
 /* the home hero starts at the very top of the window, under the transparent bar */
 .layout-desktop #homeTab .featurediframe {
