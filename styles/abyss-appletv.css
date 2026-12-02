@@ -530,20 +530,47 @@ html body.dashboardDocument .backgroundContainer {
     #dashboardPage .dashboardSections > .dashboardColumn:nth-child(n) { grid-column: 1; }
 }
 
-/* Settings forms: fill the content area */
-/* Same floating glass panel as the drawer */
-.dashboardDocument .content-primary form,
-.dashboardDocument .content-primary .readOnlyContent {
+/* Every admin page (except the dashboard home, which builds its own panel above):
+   .content-primary is THE glass panel, matching the drawer. Everything inside is flat. */
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary {
+    box-sizing: border-box;
     max-width: none !important;
-    width: auto;
-    margin: 0 0 2.5em;
-    padding: 1.6em 2.2em 2em;
+    width: auto !important;
+    min-height: calc(100vh - 9rem);
+    margin: 0 0 1.5em !important;
+    padding: 1.2em 1.8em 1.8em !important;
     border: 1px solid rgba(245, 245, 247, 0.2);
     border-radius: 32px;
-    background: rgba(42, 42, 42, 0.69);
+    background: rgba(42, 42, 42, 0.69) !important;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
+}
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary form,
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary .readOnlyContent,
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary .MuiPaper-root:not(.MuiMenu-paper):not(.MuiPopover-paper),
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary .MuiDataGrid-root,
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary .MuiTableContainer-root,
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary .readOnlyContent .verticalSection {
+    max-width: none !important;
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.dashboardDocument .mainAnimatedPage:not(#dashboardPage) .content-primary .verticalSection {
+    margin-bottom: 1.2em;
+}
+/* the media-library / device cards keep their own glass look inside the panel */
+.dashboardDocument .content-primary .sectionTitleContainer {
+    margin-bottom: .8em;
 }
 
 /* ===== Home ===== */
@@ -554,6 +581,20 @@ html body.dashboardDocument .backgroundContainer {
     -webkit-backdrop-filter: blur(24px) saturate(160%);
     backdrop-filter: blur(24px) saturate(160%);
     border: 1px solid rgba(245, 245, 247, 0.16);
+}
+
+/* Library tab bar: fully rounded pills with an even inset (the active one used to touch the edge, square on the right) */
+.headerTabs .emby-tabs-slider {
+    padding: 5px !important;
+    box-sizing: border-box;
+}
+.headerTabs .emby-tab-button,
+.headerTabs .emby-tab-button-active,
+.headerTabs .emby-tab-button.show-focus:focus.emby-tab-button-active {
+    margin: 0 2px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    overflow: hidden;
 }
 
 /* Row titles: larger, tighter, aligned with the hero text */
