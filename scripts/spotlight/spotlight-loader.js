@@ -21,7 +21,10 @@
   } catch (e) {
     // Fall back to the relative default above.
   }
-  if (remoteBase) {
+  if (window.__ABYSS_HTML) {
+    // Bundled build: the spotlight page is embedded in this script, served as a same-origin blob.
+    spotlightUrl = URL.createObjectURL(new Blob([window.__ABYSS_HTML], { type: "text/html" }));
+  } else if (remoteBase) {
     spotlightUrl = null;
     Promise.all([
       fetch(remoteBase + "spotlight.html").then(function (r) { return r.text(); }),
