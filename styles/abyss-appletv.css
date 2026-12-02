@@ -492,7 +492,9 @@ html body.dashboardDocument .backgroundContainer {
     column-gap: 2.2em;
     align-items: start;
     box-sizing: border-box;
-    min-height: calc(100vh - 9rem);
+    /* gaps to the drawer, right edge and bottom are all 12px, like the drawer's own margins */
+    margin-left: 7px;
+    min-height: calc(100vh - 6.4rem);
     padding: 1.2em 1.8em 1.6em;
     border: 1px solid rgba(245, 245, 247, 0.2);
     border-radius: 32px;
@@ -536,9 +538,9 @@ html body.dashboardDocument .backgroundContainer {
     box-sizing: border-box;
     max-width: none !important;
     width: auto !important;
-    min-height: calc(100vh - 11rem);
+    min-height: calc(100vh - 6.4rem);
     /* outer space: clear of the drawer and of the back-arrow row */
-    margin: 3.4rem 1rem 1.5em 2rem !important;
+    margin: 4.75rem 12px 12px 23px !important;
     padding: 1.2em 1.8em 1.8em !important;
     border: 1px solid rgba(245, 245, 247, 0.2);
     border-radius: 32px;
