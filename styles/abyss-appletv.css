@@ -149,10 +149,23 @@ body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
     max-width: 46em;
 }
 
-/* Home hero: taller (parent page controls the iframe height) */
+/* Home is the hero only: full-screen Spotlight, no rows below it.
+   Favorites tab is untouched. */
 .layout-desktop .featurediframe {
-    height: 82vh !important;
+    height: 100vh !important;
     max-height: none !important;
+}
+
+#homeTab .verticalSection {
+    display: none !important;
+}
+
+#indexPage:has(#homeTab.is-active) {
+    overflow: hidden !important;
+}
+
+#homeTab.pageTabContent {
+    padding-bottom: 0 !important;
 }
 
 /* Library grid: quiet glass badges, centred titles */
