@@ -486,3 +486,45 @@ html body.dashboardDocument .backgroundContainer {
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
 }
+
+/* ===== Home ===== */
+
+/* Top tab pill: real glass so the hero shows through it */
+.headerTabs .emby-tabs-slider {
+    background-color: rgba(38, 38, 42, 0.42) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(245, 245, 247, 0.16);
+}
+
+/* Row titles: larger, tighter, aligned with the hero text */
+.homeSectionsContainer .sectionTitle {
+    font-size: 1.55em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.homeSectionsContainer .verticalSection {
+    margin-bottom: 1.6em;
+}
+
+/* Row scroll arrows: glass circles */
+.emby-scrollbuttons {
+    gap: 0.5em;
+}
+
+.emby-scrollbuttons .emby-scrollbuttons-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.25s var(--atv-ease), transform 0.25s var(--atv-ease);
+}
+
+.emby-scrollbuttons .emby-scrollbuttons-button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.08);
+}
