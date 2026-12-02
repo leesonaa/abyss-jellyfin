@@ -39,32 +39,40 @@ A clean and minimal theme for Jellyfin with frosted glass surfaces, refined typo
 
 ### 安装
 
-**1. 在 Jellyfin 主机上执行一条命令**（安装首页 Hero 和 dock 需要的 Spotlight 文件；容器名不是 `jellyfin` 就换掉末尾参数）：
+#### 方式 A：JS 注入插件（推荐，不碰容器，升级和重建都不丢）
 
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/leesonaa/abyss-jellyfin/main/scripts/docker/install.sh) jellyfin
-```
-
-官方镜像和 linuxserver 镜像都能用，会自动识别 web 目录，可重复执行。重建、升级容器后文件会被还原，再跑一次即可。想让它自动恢复：linuxserver 镜像把 `scripts/docker/abyss-spotlight.sh` 放进 `custom-cont-init.d`；Unraid 可以用 User Scripts 插件，在阵列启动时运行上面那条命令。
-
-**2. 后台 → 常规 → 自定义 CSS 代码，只填一行**，保存后强制刷新：
+1. Jellyfin 后台 → 插件 → 目录 → 齿轮 → 添加仓库，地址 `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json`，然后安装 **JavaScript Injector** 并重启服务器。
+2. 后台 → 插件 → JavaScript Injector → 添加脚本，把仓库里 [`abyss-appletv.js`](abyss-appletv.js) 的内容粘进去，启用并保存。
+3. 后台 → 常规 → 自定义 CSS 代码，只填一行：
 
 ```css
 @import url('https://cdn.jsdelivr.net/gh/leesonaa/abyss-jellyfin@main/appletv.css');
 ```
 
-> [!WARNING]
-> 不要写 `@latest`，它指向最新的发行版标签而不是分支，会取到不含本风格的旧文件。jsDelivr 会缓存分支，更新后可能要等一会儿；需要立刻生效或固定版本时，把 `@main` 换成提交号。
-
-非 Docker 安装：把 `scripts/spotlight/` 下三个文件复制到 `jellyfin-web/ui/`，并在 `index.html` 的 `</body>` 前加 `<script src="ui/spotlight-loader.js" data-abyss-spotlight></script>`。不装 Spotlight 也行，只是首页没有 Hero 和 dock。
+保存后强制刷新浏览器。首页 Hero 和 dock 的文件由浏览器直接从 CDN 取，服务器上不装任何东西。
 
 > [!NOTE]
-> 上游的 `setup.sh` 默认从 `AumGupta/abyss-jellyfin` 下载，不会安装本风格，请用上面的方式。
+> 该插件的页面写明支持 Jellyfin 10.11 和 12，没有提到 10.10。10.10 上能不能装请自己试，装不上就用方式 B。
+
+#### 方式 B：命令行安装到容器
+
+在 Jellyfin 主机上执行（容器名不是 `jellyfin` 就换掉末尾参数）：
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/leesonaa/abyss-jellyfin/main/scripts/docker/install.sh) jellyfin
+```
+
+官方镜像和 linuxserver 镜像都能用，可重复执行。重建、升级容器后文件会被还原，需要再跑一次；linuxserver 镜像可以把 `scripts/docker/abyss-spotlight.sh` 放进 `custom-cont-init.d` 自动恢复。然后同样填上面那一行自定义 CSS。
+
+> [!WARNING]
+> 自定义 CSS 不要写 `@latest`，它指向最新的发行版标签而不是分支，会取到不含本风格的旧文件。jsDelivr 会缓存分支，更新后可能要等一会儿；需要立刻生效或固定版本时，把 `@main` 换成提交号（`abyss-appletv.js` 里的路径也一起改）。
+
+不装 Spotlight 也行，只是首页没有 Hero 和 dock。上游的 `setup.sh` 默认从 `AumGupta/abyss-jellyfin` 下载，不会安装本风格，请勿使用。
 
 ### 回退
 
 - 自定义 CSS 改成上游的 `.../AumGupta/abyss-jellyfin@latest/abyss.css`，即回到上游 Abyss。
-- 首页 Hero 回到上游样式：在上游仓库用它自己的安装器重装 Spotlight 即可。
+- 方式 A：在插件里停用或删除该脚本。方式 B：在上游仓库用它自己的安装器重装 Spotlight。
 
 ### 行为说明
 

@@ -5,13 +5,32 @@
   var FRAME_CLASS = "featurediframe";
 
   var spotlightUrl = "ui/spotlight.html";
+  var remoteBase = window.__ABYSS_BASE || null;
   try {
     var cs = document.currentScript;
     if (cs && cs.src) {
-      spotlightUrl = new URL("spotlight.html", cs.src).href;
+      var csUrl = new URL(cs.src, location.href);
+      if (csUrl.origin !== location.origin) {
+        // Loaded from a CDN (e.g. via a JS injector plugin): spotlight.html cannot be
+        // framed cross-origin, so it is fetched and served as a same-origin blob below.
+        remoteBase = remoteBase || new URL(".", csUrl).href;
+      } else {
+        spotlightUrl = new URL("spotlight.html", csUrl).href;
+      }
     }
   } catch (e) {
     // Fall back to the relative default above.
+  }
+  if (remoteBase) {
+    spotlightUrl = null;
+    Promise.all([
+      fetch(remoteBase + "spotlight.html").then(function (r) { return r.text(); }),
+      fetch(remoteBase + "spotlight.css").then(function (r) { return r.text(); })
+    ]).then(function (res) {
+      var html = res[0].replace(/<link[^>]*href="spotlight\.css"[^>]*>/, function () { return "<style>" + res[1] + "</style>"; });
+      spotlightUrl = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+      safe(installSpotlight);
+    }).catch(function (e) { console.warn("[abyss] could not load spotlight from " + remoteBase, e); });
   }
 
   var lifecycleObserver = null;
@@ -352,6 +371,7 @@
       installBackdropOverlay();
 
       var iframe = homeTab.querySelector ? homeTab.querySelector("." + FRAME_CLASS) : null;
+      if (!iframe && !spotlightUrl) return; // remote spotlight still loading
       if (!iframe) {
         iframe = document.createElement("iframe");
         iframe.className = FRAME_CLASS + " focusable";
