@@ -17,7 +17,7 @@
 ## 安装
 
 1. 装一个能注入 JS 的插件，例如 [JavaScript Injector](https://github.com/n00bcodr/Jellyfin-JavaScript-Injector)（目录仓库 `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json`，装完重启服务器；该插件页面写明支持 10.11 和 12，10.10 请自行试）。
-2. 新建一个脚本，把 [`dist/abyss-appletv.js`](dist/abyss-appletv.js) 的**全部内容**粘进去（约 115 KB），启用并保存。
+2. 新建一个脚本，把 [`dist/abyss-appletv.js`](dist/abyss-appletv.js) 的**全部内容**粘进去（约 340 KB，含内嵌的图标字体），启用并保存。
 3. **后台 → 常规 → 自定义 CSS 里不要再放任何 `@import`**。强制刷新浏览器。
 
 脚本存在插件的配置里，镜像升级、容器重建都不受影响。更新样式：重新生成并替换脚本内容。
@@ -29,7 +29,7 @@ npm install && npm run build   # 生成 dist/abyss-appletv.js（压缩）
 npm test
 ```
 
-源文件：`abyss.css`（上游基础主题）、`styles/abyss-appletv.css`（Apple TV 覆盖）、`scripts/spotlight/`（Hero 页面和 loader + dock）。已去掉上游的 Google Fonts 引用，那条请求在很多网络下会拖慢甚至卡住整个页面渲染。
+源文件：`abyss.css`（上游基础主题）、`styles/abyss-appletv.css`（Apple TV 覆盖）、`scripts/spotlight/`（Hero 页面和 loader + dock）。已去掉上游对 Google Fonts、jsDelivr 图标字体和 GitHub 更新检查的外部引用（图标字体改为内嵌），这些请求在不少网络下会拖慢甚至卡住页面。
 
 ## 说明
 

@@ -9,7 +9,10 @@ try { esbuild = await import('esbuild'); } catch { /* optional */ }
 const minCss = async (css) => esbuild ? (await esbuild.transform(css, { loader: 'css', minify: true })).code : css;
 const minJs = async (js) => esbuild ? (await esbuild.transform(js, { loader: 'js', minify: true })).code : js;
 
-const css = await minCss((await read('abyss.css')) + '\n' + (await read('styles/abyss-appletv.css')));
+const font = (await readFile(new URL('assets/material-icons-round.woff2', import.meta.url))).toString('base64');
+const base = (await read('abyss.css')).replace(/url\(https:\/\/cdn\.jsdelivr\.net\/npm\/material-icons[^)]*\)/, () => `url(data:font/woff2;base64,${font})`);
+if (/https?:\/\/(?!www\.w3\.org)/.test(base.replace(/\/\*[\s\S]*?\*\//g, ''))) throw new Error('abyss.css still references an external URL');
+const css = await minCss(base + '\n' + (await read('styles/abyss-appletv.css')));
 const heroCss = await minCss(await read('scripts/spotlight/spotlight.css'));
 let hero = await read('scripts/spotlight/spotlight.html');
 hero = hero.replace(/<link rel="stylesheet" href="spotlight\.css"\s*\/>/, () => `<style>${heroCss}</style>`);
