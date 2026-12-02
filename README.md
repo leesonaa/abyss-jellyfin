@@ -39,46 +39,32 @@ A clean and minimal theme for Jellyfin with frosted glass surfaces, refined typo
 
 ### 安装
 
-**第 1 步：自定义 CSS（必做）**
+**1. 在 Jellyfin 主机上执行一条命令**（安装首页 Hero 和 dock 需要的 Spotlight 文件；容器名不是 `jellyfin` 就换掉末尾参数）：
 
-Jellyfin 后台 → 常规 → 自定义 CSS 代码，填入下面两行，**顺序不能反**，保存后强制刷新浏览器：
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/leesonaa/abyss-jellyfin/main/scripts/docker/install.sh) jellyfin
+```
+
+官方镜像和 linuxserver 镜像都能用，会自动识别 web 目录，可重复执行。重建、升级容器后文件会被还原，再跑一次即可。想让它自动恢复：linuxserver 镜像把 `scripts/docker/abyss-spotlight.sh` 放进 `custom-cont-init.d`；Unraid 可以用 User Scripts 插件，在阵列启动时运行上面那条命令。
+
+**2. 后台 → 常规 → 自定义 CSS 代码，只填一行**，保存后强制刷新：
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/leesonaa/abyss-jellyfin@main/abyss.css');
-@import url('https://cdn.jsdelivr.net/gh/leesonaa/abyss-jellyfin@main/styles/abyss-appletv.css');
+@import url('https://cdn.jsdelivr.net/gh/leesonaa/abyss-jellyfin@main/appletv.css');
 ```
 
 > [!WARNING]
-> 不要写 `@latest`。jsDelivr 的 `@latest` 指向最新的发行版标签，不是分支，会取到不含本风格的旧文件。
->
-> jsDelivr 会缓存分支内容，更新后可能要等一段时间才生效。需要立刻生效或想固定版本时，把 `@main` 换成某个提交号（如 `@7cbdd9d`）。
+> 不要写 `@latest`，它指向最新的发行版标签而不是分支，会取到不含本风格的旧文件。jsDelivr 会缓存分支，更新后可能要等一会儿；需要立刻生效或固定版本时，把 `@main` 换成提交号。
 
-**第 2 步：Spotlight 脚本（首页 Hero 和导航 dock 需要）**
-
-只用第 1 步，除首页外的所有页面都已生效。首页的 Hero 样式和导航 dock 在 Spotlight 的三个文件里，需要先用上游的安装器装好 Spotlight（它会在 `index.html` 里加载 `spotlight-loader.js`），再用本 fork 的文件覆盖。Docker 版 Jellyfin 在宿主机执行（容器名不是 `jellyfin` 就改第一行）：
-
-```bash
-C=jellyfin
-UI=$(docker exec $C sh -c 'find / -name spotlight-loader.js -path "*ui*" 2>/dev/null | head -1')
-UI=${UI%/*}; echo "$UI"      # 应输出以 /ui 结尾的路径，为空就不要继续
-B=/tmp/spotlight-backup; mkdir -p $B
-for f in spotlight.html spotlight.css spotlight-loader.js; do
-  docker cp "$C:$UI/$f" "$B/$f" &&
-  curl -fsSL "https://raw.githubusercontent.com/leesonaa/abyss-jellyfin/main/scripts/spotlight/$f" -o "/tmp/$f" &&
-  docker cp "/tmp/$f" "$C:$UI/$f"
-done
-```
-
-非 Docker 安装：把 `scripts/spotlight/` 下的这三个文件复制到 `jellyfin-web/ui/` 覆盖即可。
+非 Docker 安装：把 `scripts/spotlight/` 下三个文件复制到 `jellyfin-web/ui/`，并在 `index.html` 的 `</body>` 前加 `<script src="ui/spotlight-loader.js" data-abyss-spotlight></script>`。不装 Spotlight 也行，只是首页没有 Hero 和 dock。
 
 > [!NOTE]
-> - 重建或更新容器后，这些文件可能被还原，需要重新执行。
-> - 上游的 `setup.sh`、`abyss-spotlight.sh` 默认从 `AumGupta/abyss-jellyfin` 下载文件，且只导入 `abyss.css`，不会安装本风格的样式。请按本节手动操作。
+> 上游的 `setup.sh` 默认从 `AumGupta/abyss-jellyfin` 下载，不会安装本风格，请用上面的方式。
 
 ### 回退
 
-- 删掉自定义 CSS 里 `abyss-appletv.css` 那一行，即回到上游 Abyss。
-- 把第 2 步备份目录里的三个文件用 `docker cp` 拷回去，即回到上游 Spotlight。
+- 自定义 CSS 改成上游的 `.../AumGupta/abyss-jellyfin@latest/abyss.css`，即回到上游 Abyss。
+- 首页 Hero 回到上游样式：在上游仓库用它自己的安装器重装 Spotlight 即可。
 
 ### 行为说明
 

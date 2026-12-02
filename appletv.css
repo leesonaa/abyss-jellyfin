@@ -1,0 +1,4 @@
+/* Single entry point for the Apple TV style: Abyss base + Apple TV overrides.
+   Relative imports resolve against this file's URL, so one @import is enough. */
+@import url('abyss.css');
+@import url('styles/abyss-appletv.css');

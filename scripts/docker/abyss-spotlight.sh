@@ -8,10 +8,18 @@ set -euo pipefail
 # make executable: chmod +x config/custom-cont-init.d/abyss-spotlight.sh
 # mount in compose: ./config/custom-cont-init.d:/custom-cont-init.d
 
-REPO="AumGupta/abyss-jellyfin"
-BRANCH="main"
+REPO="${ABYSS_REPO:-leesonaa/abyss-jellyfin}"
+BRANCH="${ABYSS_BRANCH:-main}"
 RAW="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
-WEB_DIR="/usr/share/jellyfin/web"
+# linuxserver: /usr/share/jellyfin/web, official jellyfin/jellyfin: /jellyfin/jellyfin-web
+WEB_DIR="${WEB_DIR:-}"
+if [ -z "$WEB_DIR" ]; then
+    for d in /usr/share/jellyfin/web /jellyfin/jellyfin-web; do
+        [ -f "$d/index.html" ] && WEB_DIR="$d" && break
+    done
+fi
+WEB_DIR="${WEB_DIR:-/usr/share/jellyfin/web}"
+fetch() { if command -v curl >/dev/null; then curl -fsSL "$1" -o "$2"; else wget -qO "$2" "$1"; fi; }
 UI_DIR="${WEB_DIR}/ui"
 
 SPOTLIGHT_FILES=(
@@ -37,7 +45,7 @@ trap 'rm -rf "$STAGE_DIR"' EXIT
 
 for file in "${SPOTLIGHT_FILES[@]}"; do
     dest="${STAGE_DIR}/$(basename "$file")"
-    if curl -fsSL "${RAW}/${file}" -o "$dest"; then
+    if fetch "${RAW}/${file}" "$dest"; then
         log "Downloaded: $(basename "$file")"
     else
         log "ERROR: Failed to download $(basename "$file") - check internet connection"
