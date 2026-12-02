@@ -443,3 +443,147 @@
 
   start();
 })();
+/* Apple TV style home dock: Home / libraries / Favorites in one glass pill. */
+(function () {
+  "use strict";
+
+  var DOCK_ID = "abyss-home-dock";
+  var STYLE_ID = "abyss-home-dock-style";
+  var ON_CLASS = "abyss-dock-on";
+  var viewsCache = null;
+  var viewsUser = null;
+  var loading = false;
+
+  var CSS = [
+    "html." + ON_CLASS + " .headerTabs.sectionTabs{visibility:hidden;pointer-events:none}",
+    "#" + DOCK_ID + "{position:fixed;top:28px;left:50%;transform:translateX(-50%);z-index:1100;display:none;",
+    "max-width:min(70vw,900px);padding:5px;gap:2px;border-radius:50px;overflow-x:auto;scrollbar-width:none;",
+    "background:rgba(38,38,42,.42);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);",
+    "border:1px solid rgba(245,245,247,.16);box-shadow:0 4px 30px rgba(0,0,0,.1)}",
+    "#" + DOCK_ID + "::-webkit-scrollbar{display:none}",
+    "html." + ON_CLASS + " #" + DOCK_ID + "{display:flex}",
+    "#" + DOCK_ID + " button{flex:none;border:0;border-radius:50px;padding:.62em 1.35em;font:inherit;font-weight:500;",
+    "color:rgba(255,255,255,.62);background:transparent;cursor:pointer;white-space:nowrap;",
+    "transition:background-color .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1)}",
+    "#" + DOCK_ID + " button:hover{color:#fff;background:rgba(255,255,255,.12)}",
+    "#" + DOCK_ID + " button.active{color:#111;font-weight:600;background:#f5f5f7}"
+  ].join("");
+
+  function href(v) {
+    var id = encodeURIComponent(v.Id);
+    switch (v.CollectionType) {
+      case "movies": return "#/movies.html?topParentId=" + id + "&collectionType=movies";
+      case "tvshows": return "#/tv.html?topParentId=" + id + "&collectionType=tvshows";
+      case "music": return "#/music.html?topParentId=" + id + "&collectionType=music";
+      case "livetv": return "#/livetv.html";
+      default: return "#/list.html?parentId=" + id;
+    }
+  }
+
+  function isHome() {
+    return /^#\/?home(\.html)?(\?|$)/.test(location.hash);
+  }
+
+  function tabButtons() {
+    return document.querySelectorAll(".headerTabs.sectionTabs .emby-tab-button");
+  }
+
+  function sync() {
+    var dock = document.getElementById(DOCK_ID);
+    if (!dock) return;
+    var btns = tabButtons();
+    var activeIndex = -1;
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].classList.contains("emby-tab-button-active")) activeIndex = i;
+    }
+    var items = dock.querySelectorAll("button[data-tab]");
+    for (var j = 0; j < items.length; j++) {
+      items[j].classList.toggle("active", Number(items[j].getAttribute("data-tab")) === activeIndex);
+    }
+  }
+
+  function build(views) {
+    var old = document.getElementById(DOCK_ID);
+    if (old) old.remove();
+    var btns = tabButtons();
+    if (!btns.length) return;
+    var dock = document.createElement("div");
+    dock.id = DOCK_ID;
+
+    function add(label, onClick, tabIndex) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      if (tabIndex !== undefined) b.setAttribute("data-tab", String(tabIndex));
+      b.addEventListener("click", onClick);
+      dock.appendChild(b);
+    }
+
+    function tab(i) {
+      return function () { if (tabButtons()[i]) tabButtons()[i].click(); };
+    }
+
+    add(btns[0].textContent.trim(), tab(0), 0);
+    for (var i = 0; i < views.length; i++) {
+      (function (v) {
+        add(v.Name, function () { location.hash = href(v); });
+      })(views[i]);
+    }
+    if (btns[1]) add(btns[1].textContent.trim(), tab(1), 1);
+
+    document.body.appendChild(dock);
+    sync();
+  }
+
+  function refresh() {
+    var root = document.documentElement;
+    if (root.classList.contains("layout-tv") || root.classList.contains("layout-mobile")) return;
+    var show = isHome() && tabButtons().length > 0;
+    root.classList.toggle(ON_CLASS, show);
+    if (!show) return;
+
+    var client = window.ApiClient;
+    var user = client && client.getCurrentUserId && client.getCurrentUserId();
+    if (!user) return;
+
+    if (viewsCache && viewsUser === user) {
+      if (!document.getElementById(DOCK_ID)) build(viewsCache);
+      sync();
+      return;
+    }
+    if (loading) return;
+    loading = true;
+    client.getUserViews({}, user).then(function (res) {
+      viewsCache = (res && res.Items) || [];
+      viewsUser = user;
+      loading = false;
+      build(viewsCache);
+    }, function () { loading = false; });
+  }
+
+  function init() {
+    if (!document.getElementById(STYLE_ID)) {
+      var st = document.createElement("style");
+      st.id = STYLE_ID;
+      st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    window.addEventListener("hashchange", function () { setTimeout(refresh, 50); });
+    document.addEventListener("viewshow", function () { setTimeout(refresh, 50); }, true);
+    new MutationObserver(function () { sync(); }).observe(document.body, {
+      subtree: true, attributes: true, attributeFilter: ["class"]
+    });
+    setInterval(refresh, 1500);
+    refresh();
+  }
+
+  try {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  } catch (e) {
+    try { console.warn("[abyss-dock]", e); } catch (e2) { /* ignore */ }
+  }
+})();
