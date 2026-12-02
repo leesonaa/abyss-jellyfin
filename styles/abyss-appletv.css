@@ -536,8 +536,9 @@ html body.dashboardDocument .backgroundContainer {
     box-sizing: border-box;
     max-width: none !important;
     width: auto !important;
-    min-height: calc(100vh - 9rem);
-    margin: 0 0 1.5em !important;
+    min-height: calc(100vh - 11rem);
+    /* outer space: clear of the drawer and of the back-arrow row */
+    margin: 3.4rem 1rem 1.5em 2rem !important;
     padding: 1.2em 1.8em 1.8em !important;
     border: 1px solid rgba(245, 245, 247, 0.2);
     border-radius: 32px;

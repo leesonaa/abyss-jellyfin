@@ -260,6 +260,7 @@
 			}
 
 			async function fetchImage(url, signal) {
+				if (!url) return null;
 				if (imageCache.has(url)) return imageCache.get(url);
 				try {
 					const response = await fetch(url, { headers, signal });
@@ -443,16 +444,20 @@
 			function itemImageUrls(item) {
 				const isEpisode = item.Type === 'Episode';
 				const artworkId = isEpisode ? item.SeriesId || item.Id : item.Id;
+				// Only request images the server says exist (no 404 noise). Unknown fields => request anyway.
+				const backdropTags = isEpisode ? item.ParentBackdropImageTags : item.BackdropImageTags;
+				const hasBackdrop = !Array.isArray(backdropTags) || backdropTags.length > 0;
+				const hasPrimary = !item.ImageTags || Boolean(item.ImageTags.Primary);
 				return {
-					primary: isEpisode ? imageUrl(item.Id, 'Primary') : null,
-					backdrop: imageUrl(artworkId, 'Backdrop', 0),
-					logo: imageUrl(artworkId, 'Logo')
+					primary: isEpisode && hasPrimary ? imageUrl(item.Id, 'Primary') : null,
+					backdrop: hasBackdrop ? imageUrl(artworkId, 'Backdrop', 0) : null,
+					logo: null // title art is never used: the plain text title is shown
 				};
 			}
 
 			async function fetchArtwork(item, signal) {
 				const urls = itemImageUrls(item);
-				const logoPromise = fetchImage(urls.logo, signal);
+				const logoPromise = Promise.resolve(null);
 				const preferBackdrop = localStorage.getItem('abyss-prefer-backdrop') === 'true';
 				let backdrop;
 				let primaryBackdrop;
