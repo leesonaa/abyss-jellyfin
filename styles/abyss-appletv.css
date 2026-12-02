@@ -600,6 +600,40 @@ html body.dashboardDocument .backgroundContainer {
     overflow: hidden;
 }
 
+/* Same size, weight and colours as the home dock (#abyss-home-dock), so every tab bar looks identical */
+.headerTabs.sectionTabs {
+    font-size: 100% !important;
+    text-size-adjust: 100%;
+    padding-top: 0 !important;
+}
+.headerTabs .emby-tabs-slider {
+    height: auto !important;
+    min-height: 0 !important;
+}
+.headerTabs .emby-tab-button {
+    padding: .62em 1.35em !important;
+    min-height: 0 !important;
+    height: auto !important;
+    font-size: 1em !important;
+    line-height: normal !important;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.62);
+    background: transparent;
+}
+.headerTabs .emby-tab-button:not(.emby-tab-button-active):hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+}
+.headerTabs .emby-tab-button .emby-button-foreground {
+    font-size: 1em;
+    line-height: normal;
+}
+.headerTabs .emby-tab-button.emby-tab-button-active {
+    font-weight: 600;
+    color: #111 !important;
+    background: #f5f5f7 !important;
+}
+
 /* Row titles: larger, tighter, aligned with the hero text */
 .homeSectionsContainer .sectionTitle {
     font-size: 1.55em;
