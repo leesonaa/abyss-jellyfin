@@ -457,12 +457,11 @@ html #loginPage .raised.cancel {
 }
 
 /* Dashboard backdrop: soft colour glow so the glass drawer has something to blur */
-html body.dashboardDocument {
+html body.dashboardDocument .backgroundContainer {
     background:
         radial-gradient(ellipse 65% 55% at 88% 0%, rgba(96, 120, 180, 0.30), transparent 62%),
         radial-gradient(ellipse 55% 50% at 8% 100%, rgba(130, 76, 120, 0.22), transparent 62%),
         #101010 !important;
-    background-attachment: fixed !important;
 }
 
 .dashboardDocument .skinBody,
