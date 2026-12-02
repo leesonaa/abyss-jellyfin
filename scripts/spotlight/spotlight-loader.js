@@ -486,7 +486,9 @@
     "color:rgba(255,255,255,.62);background:transparent;cursor:pointer;white-space:nowrap;",
     "transition:background-color .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1)}",
     "#" + DOCK_ID + " button:hover{color:#fff;background:rgba(255,255,255,.12)}",
-    "#" + DOCK_ID + " button.active{color:#111;font-weight:600;background:#f5f5f7}"
+    "#" + DOCK_ID + " button.active{color:#111;font-weight:600;background:#f5f5f7}",
+    "html.layout-mobile #" + DOCK_ID + "{top:calc(env(safe-area-inset-top,0px) + 62px);max-width:calc(100vw - 24px)}",
+    "html.layout-mobile #" + DOCK_ID + " button{padding:.5em 1.05em;font-size:.92em}"
   ].join("");
 
   function href(v) {
@@ -557,7 +559,7 @@
 
   function refresh() {
     var root = document.documentElement;
-    if (root.classList.contains("layout-tv") || root.classList.contains("layout-mobile")) return;
+    if (root.classList.contains("layout-tv")) return;
     var show = isHome() && tabButtons().length > 0;
     root.classList.toggle(ON_CLASS, show);
     if (!show) return;
