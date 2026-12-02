@@ -586,6 +586,36 @@ html body.dashboardDocument .backgroundContainer {
     border: 1px solid rgba(245, 245, 247, 0.16);
 }
 
+/* Top bar: no solid band. Only the icons, the title and the tab pill float over the page
+   (detail backdrops and the home hero run underneath). A soft top fade keeps icons readable. */
+html body .skinHeader,
+html body .skinHeader.skinHeader-withBackground,
+html body .skinHeader.semiTransparent,
+html body .skinHeader.skinHeader-blurred {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+html body .skinHeader-withBackground:before,
+html body .skinHeader:before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7.5em;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.22) 55%, transparent);
+}
+/* the home hero starts at the very top of the window, under the transparent bar */
+.layout-desktop #homeTab .featurediframe {
+    margin-top: -77px !important;
+}
+
 /* Library tab bar: fully rounded pills with an even inset (the active one used to touch the edge, square on the right) */
 .headerTabs .emby-tabs-slider {
     padding: 5px !important;
