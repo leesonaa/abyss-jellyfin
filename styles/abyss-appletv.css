@@ -603,6 +603,24 @@ html body .skinHeader-withBackground:before,
 html body .skinHeader:before {
     display: none !important;
 }
+/* Admin (MUI) top bar: MUI swaps in a solid background once the page scrolls. Keep it transparent in every state. */
+html body .MuiAppBar-root,
+html body .MuiAppBar-root.MuiAppBar-colorPrimary,
+html body .MuiAppBar-root.MuiAppBar-colorDefault,
+html body .MuiAppBar-root.MuiAppBar-colorTransparent,
+html body .MuiAppBar-root .MuiToolbar-root {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+html body .MuiAppBar-root::before,
+html body .MuiAppBar-root::after {
+    display: none !important;
+}
 /* the home hero starts at the very top of the window, under the transparent bar */
 .layout-desktop #homeTab .featurediframe {
     margin-top: -77px !important;
